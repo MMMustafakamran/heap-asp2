@@ -14,19 +14,19 @@ Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/c
 
 ### [Render agent state in your app](https://docs.copilotkit.ai/vue/agent-spec/shared-state/rendering-in-app)
 
-**#4 The agent does not act on the state the app writes (already reported by the team on the React page, ⚠️).**
+**#4 The agent does not act on the state the app writes (already reported by the team on the React Native page, ⚠️; their React row is ✅).**
 - **Doc:** "A click handler can push a new value that the agent reads on its next turn"; "Ask the agent to mark the prototype item as done. The item's `data-done` changes to `true` on the canvas without a page reload." Shared State, linked for "the same agent", says shared state is not available for Agent Spec; this page has no such note.
 - **Result (expected):** the canvas renders, but `data-done` on "Build a prototype" stays `false`: the adapter never reads `RunAgentInput.state` and emits no state events.
 
 ### [Agent Read-Only Context](https://docs.copilotkit.ai/vue/agent-spec/shared-state/agent-readonly)
 
-**#5 `useAgentContext` values never reach the Agent Spec agent (already reported by the team on the React page, ❌).**
+**#5 `useAgentContext` values never reach the Agent Spec agent (already reported by the team on the React and React Native pages, ❌).**
 - **Doc:** "The agent sees them on every turn through the runtime's context injection" / "The Built-in Agent adds each entry to its system prompt. A Python LangGraph agent adds the entries through CopilotKitMiddleware." Nothing for Agent Spec.
 - **Result (expected):** asked "Which workspace am I in right now?", the agent does not know "northstar". The adapter forwards no `RunAgentInput.context`.
 
 ### [Governed Action Approval UI](https://docs.copilotkit.ai/vue/agent-spec/human-in-the-loop/governed-actions)
 
-**#8 No Agent Spec agent for the approval, and neither approval path works on Agent Spec as shown (already reported by the team on the React page, ❌).**
+**#8 No Agent Spec agent for the approval, and neither approval path works on Agent Spec as shown (already reported by the team on the React and React Native pages, ❌).**
 - **Doc:** "Ask the agent to send an email. The approval card shows the action, its reference, and its arguments." The inline path needs an interrupt ("If your runtime can pause an agent run, model the approval as an interrupt"); the HITL Overview says Agent Spec agents have no interrupts. The tool-call path registers `approve_governed_action` with `useHumanInTheLoop`, which an Agent Spec agent only sees as a `ClientTool` in its config; the page shows no agent at all.
 - **Result (expected):** no approval card shows; the agent replies in text.
 

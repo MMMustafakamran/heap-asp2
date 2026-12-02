@@ -18,8 +18,8 @@ const runCardReply =
   };
 
 export const ACTIONS_GENUI: Record<string, PageActionHandler> = {
-  // Components as Tools: the doc's WeatherCard.vue renders <article><strong>city</strong>...
-  'tool-based': runCardReply('article:has(strong)', 'weather card'),
+  // Components as Tools: the doc's WeatherCard.vue renders <article><strong>city</strong><p>21° · Sunny</p>.
+  'tool-based': runCardReply('article:has(strong):has(p:has-text("°"))', 'weather card'),
   // MCP Apps: the MCPAppsActivityRenderer shows the app as a sandboxed iframe.
   'mcp-apps': runCardReply('iframe', 'MCP app iframe', 120_000),
 };
