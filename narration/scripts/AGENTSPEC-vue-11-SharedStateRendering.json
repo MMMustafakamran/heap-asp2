@@ -3,7 +3,7 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the render agent state in your app page for Agent Spec with Vue, and I'm reporting a small issue on this page."
+   "text": "Ok so this is the render agent state in your app page for Agent Spec with Vue, and I'm reporting a problem on this page."
   },
   {
    "at": "ide",
@@ -11,7 +11,7 @@
   },
   {
    "at": "demo",
-   "text": "Moving on to the demo. The main part works, the canvas renders, but umm, when I ask the agent to mark the prototype item as done, nothing changes on the canvas."
+   "text": "Moving on to the demo. The canvas shows up, but umm, when I ask the agent to mark the prototype item as done, nothing changes on the canvas."
   },
   {
    "at": "+",
