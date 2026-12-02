@@ -363,7 +363,7 @@ jobs:
           # logs/ holds only the servers' own logs (the failure terminal lists it); runner output goes to ci-logs/.
           mkdir -p logs ci-logs
           nohup bash start-all.sh > ci-logs/start-all.log 2>&1 &
-          for hp in 8361/docs 8360/api/copilotkit/info 5360/; do
+          for hp in 8361/docs 8360/api/copilotkit/info 8362/ 5360/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10
@@ -533,7 +533,7 @@ jobs:
           # logs/ holds only the servers' own logs (the failure terminal lists it); runner output goes to ci-logs/.
           mkdir -p logs ci-logs
           nohup bash start-all.sh > ci-logs/start-all.log 2>&1 &
-          for hp in 8361/docs 8360/api/copilotkit/info 5360/; do
+          for hp in 8361/docs 8360/api/copilotkit/info 8362/ 5360/; do
             port=${hp%%/*}; path=/${hp#*/}
             ok=
             tries=120; case "$port" in 8???) tries=48 ;; esac   # a dead backend costs 4 min, not 10

@@ -83,9 +83,9 @@ Never 3000 / 8000 (QA-RULES §4). A new repo takes a free block and is added to 
 |  | 8351 | Agent Spec agent server (backend/), one AG-UI path per page agent |
 |  | 8352 | spare page agents server |
 | heap-asp2 (`agent-spec/vue`) | 5360 | frontend (Vite) |
-|  | 8360 | Copilot Runtime (my-copilot-app/server.ts) |
+|  | 8360 | the Vue quickstart's own server.ts (BuiltInAgent, quickstart route) |
 |  | 8361 | Agent Spec agent server (backend/), one AG-UI path per page agent |
-|  | 8362 | spare page agents server |
+|  | 8362 | per-page Copilot Runtimes (my-copilot-app/server.pages.ts, /<page>/api/copilotkit) |
 | heap-asp3 (`agent-spec/angular`) | 4370 | frontend (ng serve) |
 |  | 8370 | Copilot Runtime (frontend/server.ts) |
 |  | 8371 | Agent Spec agent server (backend/), one AG-UI path per page agent |
