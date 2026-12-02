@@ -1,0 +1,9 @@
+{
+ "text": "And no time picker, the run just fails with an agent run failed banner.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 5.062,
+ "file": "339d29ac98ca5e3e5dfeed8533318413.mp3",
+ "clip": "AGENTSPEC-vue-13-HumanInTheLoop",
+ "at": "result"
+}

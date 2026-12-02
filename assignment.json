@@ -612,19 +612,20 @@
    "child": true,
    "docPath": "human-in-the-loop",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     6
    ],
    "notes": [
-    "Note: the Agent Spec step's frontend snippet is React (`page.tsx`); the Vue `schedule_meeting` tool has no `ClientTool`."
+    "Issue: no approval card ever shows; the page never gives the Agent its ClientTool goes into, and with the Agent Spec docs' model (gpt-6-luna) every run with a tool fails with an OpenAI 400."
    ],
    "block": null,
    "links": [
     {
      "text": null,
      "clip": "AGENTSPEC-vue-13-HumanInTheLoop",
-     "loom": null
+     "loom": null,
+     "narration": "narration/scripts/AGENTSPEC-vue-13-HumanInTheLoop.json"
     }
    ],
    "review": {
@@ -633,7 +634,27 @@
     "by": null
    },
    "added": "2026-12-02",
-   "probed": false
+   "probed": false,
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "Add offer_options_tool to the tools list of your Agent. The agent declares the tool, and the browser runs it.",
+      "caption": "The page never shows that Agent, and the Vue tool schedule_meeting has no ClientTool (FINDINGS.md #6)"
+     },
+     {
+      "text": "When the LLM calls that tool, CopilotKit renders your Vue component and gives it a respond callback during the executing phase.",
+      "caption": "Expected result: the time picker card in the chat"
+     }
+    ],
+    "note": [
+     "hitl page says add the client tool to the tools list of your agent and the browser runs it",
+     "and when the llm calls the tool copilotkit renders the vue time picker card",
+     "asked it to book an onboarding call,no card shows,just a red agent run failed banner",
+     "page never shows the agent and the vue schedule_meeting tool has no client tool,i had to add both",
+     "and with the gpt-6-luna model the agent spec pages use, openai rejects any run with a tool (400 reasoning_effort)"
+    ]
+   }
   },
   {
    "id": "use-interrupt",

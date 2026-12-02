@@ -1,0 +1,9 @@
+{
+ "text": "So the page says add the client tool to the tools list of your agent, and the browser runs it. But it never shows that agent.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 8.731,
+ "file": "94f6b6657350dc097a8e360abb0b2a8b.mp3",
+ "clip": "AGENTSPEC-vue-13-HumanInTheLoop",
+ "at": "evidence"
+}
