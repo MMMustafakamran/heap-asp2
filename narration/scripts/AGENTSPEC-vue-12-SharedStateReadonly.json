@@ -1,0 +1,21 @@
+{
+ "clip": "AGENTSPEC-vue-12-SharedStateReadonly",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the agent read-only context page for Agent Spec with Vue, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. I asked which workspace I'm in, it should know it's northstar from the context, but uh, the agent doesn't know it."
+  },
+  {
+   "at": "+",
+   "text": "That's the problem here, please have a look."
+  }
+ ]
+}

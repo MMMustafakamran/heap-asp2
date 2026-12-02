@@ -1,0 +1,77 @@
+URL: https://docs.copilotkit.ai/vue/agent-spec/prebuilt-components
+FINAL: https://docs.copilotkit.ai/vue/agent-spec/prebuilt-components
+
+Prebuilt Components
+
+Drop-in Vue chat components with a customization path from CSS to headless composition.
+
+Copy Markdown
+Open
+Prebuilt components for agentic chat
+Copy Anchor Link
+
+@copilotkit/vue/v2 ships three chat surfaces:
+
+CopilotChat: an inline pane that fills the container you give it.
+CopilotSidebar: a collapsible, docked surface.
+CopilotPopup: a floating launcher and overlay chat.
+
+They share the same chat primitives while choosing different layouts. Pick the surface that fits the product; each handles streaming messages, tool rendering, suggestions, and Vue slot customization.
+
+Use CopilotThreadsDrawer beside a supported surface when you need a conversation-history drawer, or use useThreads to build your own switcher.
+
+The customization ladder
+Copy Anchor Link
+Drop in a surface. Render CopilotChat, CopilotSidebar, or CopilotPopup below CopilotKitProvider.
+Re-skin with CSS. Import the Vue stylesheet and override the [data-copilotkit] design tokens.
+Recompose with slots. Replace an empty state, message list, composer, header, or launcher using Vue named and scoped slots.
+Go headless. Build your layout from useAgent, useCopilotKit, and the public chat leaf components where needed.
+
+These layers are incremental. A custom welcome-screen slot and CSS token overrides can coexist; moving to a custom surface does not require copying the runtime connection logic.
+
+Drop-in chat
+Copy Anchor Link
+
+Import the Vue CSS once, wrap the application in CopilotKitProvider, and put the chat surface in the provider's default slot:
+
+App.vue
+Copy Text
+<script setup lang="ts">
+import { CopilotChat, CopilotKitProvider } from "@copilotkit/vue/v2";
+import "@copilotkit/vue/styles.css";
+</script>
+<template>
+  <CopilotKitProvider runtime-url="/api/copilotkit">
+    <CopilotChat agent-id="my-agent" />
+  </CopilotKitProvider>
+</template>
+Starter suggestions
+Copy Anchor Link
+
+Call useConfigureSuggestions inside a child component of CopilotKitProvider. Its reactive configuration is then available to the nearest chat surface:
+
+Copy Text
+useConfigureSuggestions({
+  suggestions: [{ title: "Summarize", message: "Summarize this page" }],
+});
+
+How is this guide?
+
+Good
+Bad
+Previous Page
+Intelligence
+Next Page
+Slots (Subcomponents)
+
+
+===== LINKS =====
+Prebuilt components for agentic chat -> #prebuilt-components-for-agentic-chat
+The customization ladder -> #the-customization-ladder
+Drop-in chat -> #drop-in-chat
+Starter suggestions -> #starter-suggestions
+useConfigureSuggestions -> /reference/vue/hooks/useConfigureSuggestions
+Previous Page
+Intelligence -> /vue/agent-spec/intelligence/overview
+Next Page
+Slots (Subcomponents) -> /vue/agent-spec/custom-look-and-feel/slots

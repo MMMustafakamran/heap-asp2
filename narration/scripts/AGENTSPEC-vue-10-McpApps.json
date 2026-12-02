@@ -1,0 +1,33 @@
+{
+ "clip": "AGENTSPEC-vue-10-McpApps",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the MCP Apps page for Agent Spec with Vue, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "evidence",
+   "text": "This is the problem, umm, the page says the runtime adds the MCP Apps middleware to every agent."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And that the tool's UI shows up in the chat as an iframe, but, uh, nothing here covers Agent Spec."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. I asked it to draw a flowchart with Excalidraw, the app should show up in the chat, but umm, no iframe ever shows, the agent just answers in text."
+  },
+  {
+   "at": "notepad",
+   "text": "So basically, the middleware passes the MCP tools along with the run, but the Agent Spec adapter only reads the messages, so uh, the agent never even sees those tools."
+  },
+  {
+   "at": "+",
+   "text": "So yeah, this is the issue, kindly fix it."
+  }
+ ]
+}

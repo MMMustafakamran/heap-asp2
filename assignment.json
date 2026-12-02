@@ -1,0 +1,853 @@
+{
+ "framework": "Agent Spec",
+ "ui": "vue",
+ "repo": "heap-asp2",
+ "docBase": "https://docs.copilotkit.ai/vue/agent-spec/",
+ "versions": {
+  "@copilotkit/vue": "1.91.0",
+  "@copilotkit/runtime": "1.91.0",
+  "@ag-ui/client": "1.0.5",
+  "vue": "3.5.46",
+  "vite": "8.3.8",
+  "ag-ui-agent-spec": "0.2.0",
+  "pyagentspec": "26.3.1",
+  "langgraph": "1.2.24",
+  "wayflowcore": "26.1.2"
+ },
+ "testedContext": {
+  "os": "Microsoft Windows 11 Pro",
+  "packageManager": "npm 12 (Node 26.7.0)"
+ },
+ "report": {
+  "style": "status",
+  "h1": "Agent Spec",
+  "title": "Agent Spec (Vue) status",
+  "quickstartHeading": "Quickstart",
+  "quickstartHeader": [
+   "Frontend",
+   "Quickstart"
+  ],
+  "clipsToUpload": true,
+  "columns": [
+   "Page/Section",
+   "Results"
+  ],
+  "resultColumn": 1,
+  "guidesHeading": "Vue Guides"
+ },
+ "sections": [
+  {
+   "label": "Basics",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Chat",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Custom Look and Feel",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Threads",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Basics​",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Generative UI",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Controlled",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Open-ended",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Interactivity",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Shared state",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Human-in-the-loop",
+   "cells": [
+    "Sub section"
+   ]
+  },
+  {
+   "label": "Interactivity​",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Agent capabilities",
+   "cells": [
+    "Section"
+   ]
+  },
+  {
+   "label": "Agent Spec",
+   "cells": [
+    "Sub section"
+   ]
+  }
+ ],
+ "pages": [
+  {
+   "id": "quickstart",
+   "label": "Vue",
+   "kind": "quickstart",
+   "group": null,
+   "child": false,
+   "docPath": "",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    1
+   ],
+   "notes": [
+    "Note: sets up the Built-in Agent only; no Agent Spec agent wiring (that is on the LangGraph / WayFlow pages, not linked)."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-01-Quickstart",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "prebuilt-components",
+   "label": "Prebuilt Components",
+   "kind": "guide",
+   "group": "Chat",
+   "child": true,
+   "docPath": "prebuilt-components",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    12
+   ],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-02-PrebuiltComponents",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "slots",
+   "label": "Slots (Subcomponents)",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/slots",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    13
+   ],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-03-Slots",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "headless-ui",
+   "label": "Fully Headless UI",
+   "kind": "guide",
+   "group": "Custom Look and Feel",
+   "child": true,
+   "docPath": "custom-look-and-feel/headless-ui",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-04-HeadlessUi",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "threads-drawer",
+   "label": "Threads Drawer",
+   "kind": "guide",
+   "group": "Threads",
+   "child": true,
+   "docPath": "prebuilt-components/copilot-threads-drawer",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    12
+   ],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-05-ThreadsDrawer",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "headless-threads",
+   "label": "Headless Threads",
+   "kind": "guide",
+   "group": "Threads",
+   "child": true,
+   "docPath": "headless-threads",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    14
+   ],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-06-HeadlessThreads",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "frontend-tools",
+   "label": "Frontend Tools",
+   "kind": "guide",
+   "group": "Basics​",
+   "child": true,
+   "docPath": "frontend-tools",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    3
+   ],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-07-FrontendTools",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "tool-based",
+   "label": "Components as Tools",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": true,
+   "docPath": "generative-ui/tool-based",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    3
+   ],
+   "notes": [],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-08-ToolBased",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "tool-rendering",
+   "label": "Tool Call Rendering",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": true,
+   "docPath": "generative-ui/tool-rendering",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    10
+   ],
+   "notes": [
+    "Note: the card reads `parameters.city` but the Agent Spec tool argument is `location`, so the card heading stays empty."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-09-ToolRendering",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "state-rendering",
+   "label": "State Rendering",
+   "kind": "guide",
+   "group": "Controlled",
+   "child": true,
+   "docPath": "generative-ui/state-rendering",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Note: page says \"Not available for agent-spec yet\"."
+   ],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "mcp-apps",
+   "label": "MCP Apps",
+   "kind": "guide",
+   "group": "Open-ended",
+   "child": true,
+   "docPath": "generative-ui/mcp-apps",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    2,
+    17
+   ],
+   "notes": [
+    "Issue: the MCP app never renders; the Agent Spec agent never gets the MCP server's tools, so it only replies in text."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-10-McpApps",
+     "loom": null,
+     "narration": "narration/scripts/AGENTSPEC-vue-10-McpApps.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false,
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "The runtime adds the MCP Apps middleware to every registered agent.",
+      "caption": "The MCP tools are added to the run's tools, which the Agent Spec agent ignores (FINDINGS.md #2)"
+     },
+     {
+      "text": "Ask the agent to use a tool from your MCP server. The tool's UI appears in the chat as an iframe.",
+      "caption": "Expected result: an iframe in the chat"
+     }
+    ],
+    "note": [
+     "mcp apps page says the runtime adds the mcp apps middleware to every agent",
+     "and when u ask the agent to use a tool from the mcp server its ui shows up in the chat as an iframe",
+     "asked it to draw a flowchart with excalidraw,no iframe ever shows,agent just answers in text",
+     "the middleware adds the mcp tools to the runs tools list but the agent spec adapter never reads that list,only the messages",
+     "so the agent spec agent never even sees the excalidraw tools,page says nothing about agent spec here"
+    ]
+   }
+  },
+  {
+   "id": "shared-state",
+   "label": "Shared State",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Note: page says shared state is not available for Agent Spec."
+   ],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "shared-state-rendering",
+   "label": "Render agent state in your app",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/rendering-in-app",
+   "reachable": "sidebar",
+   "status": "⚠️",
+   "findings": [
+    4
+   ],
+   "notes": [
+    "Issue: the canvas renders, but the agent does not act on the app's state; the prototype item never gets marked done."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-11-SharedStateRendering",
+     "loom": null,
+     "narration": "narration/scripts/AGENTSPEC-vue-11-SharedStateRendering.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "A click handler can push a new value that the agent reads on its next turn",
+      "caption": "Agent Spec agent never sees the app state (FINDINGS.md #4)"
+     }
+    ],
+    "note": [
+     "canvas renders fine",
+     "but the agent does not act on the state,prototype item never marked done"
+    ]
+   }
+  },
+  {
+   "id": "state-streaming",
+   "label": "State Streaming",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/streaming",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Note: page says \"Not available for agent-spec yet\"."
+   ],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "shared-state-readonly",
+   "label": "Agent Read-Only Context",
+   "kind": "guide",
+   "group": "Shared state",
+   "child": true,
+   "docPath": "shared-state/agent-readonly",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    5
+   ],
+   "notes": [
+    "Issue: the useAgentContext value never reaches the Agent Spec agent; it doesn't know the workspace."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-12-SharedStateReadonly",
+     "loom": null,
+     "narration": "narration/scripts/AGENTSPEC-vue-12-SharedStateReadonly.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "The agent sees them on every turn through the runtime's context injection",
+      "caption": "No Agent Spec context wiring (FINDINGS.md #5)"
+     }
+    ],
+    "note": [
+     "page says the agent sees the context on every turn",
+     "asked which workspace am i in",
+     "agent doesnt know it"
+    ]
+   }
+  },
+  {
+   "id": "hitl",
+   "label": "HITL Overview",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    6
+   ],
+   "notes": [
+    "Note: the Agent Spec step's frontend snippet is React (`page.tsx`); the Vue `schedule_meeting` tool has no `ClientTool`."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-13-HumanInTheLoop",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "use-interrupt",
+   "label": "Pausing the Agent for Input",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/useInterrupt",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [
+    7
+   ],
+   "notes": [
+    "Note: not available for Agent Spec (HITL Overview: \"Agent Spec agents have no interrupts, so useInterrupt does not apply\")."
+   ],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "headless-interrupts",
+   "label": "Headless Interrupts",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/headless",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [
+    7
+   ],
+   "notes": [
+    "Note: no code on the page, and Agent Spec has no interrupts."
+   ],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "governed-actions",
+   "label": "Governed Action Approval UI",
+   "kind": "guide",
+   "group": "Human-in-the-loop",
+   "child": true,
+   "docPath": "human-in-the-loop/governed-actions",
+   "reachable": "sidebar",
+   "status": "❌",
+   "findings": [
+    8
+   ],
+   "notes": [
+    "Issue: no Agent Spec agent for the approval; no approval card shows."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-14-GovernedActions",
+     "loom": null,
+     "narration": "narration/scripts/AGENTSPEC-vue-14-GovernedActions.json"
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false,
+   "finding": {
+    "level": 2,
+    "evidence": [
+     {
+      "text": "Ask the agent to send an email. The approval card shows the action, its reference, and its arguments.",
+      "caption": "No Agent Spec agent / ClientTool for approve_governed_action (FINDINGS.md #8)"
+     }
+    ],
+    "note": [
+     "page says the approval card shows when u ask the agent to send an email",
+     "asked to send an email",
+     "no approval card shows on agent spec"
+    ]
+   }
+  },
+  {
+   "id": "webmcp",
+   "label": "WebMCP",
+   "kind": "guide",
+   "group": "Interactivity​",
+   "child": true,
+   "docPath": "webmcp",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    11
+   ],
+   "notes": [
+    "Note: `searchOrders()` (the app's own function) is never defined."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-15-WebMcp",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "langgraph",
+   "label": "Agent Spec LangGraph Integration with AG-UI",
+   "kind": "guide",
+   "group": "Agent Spec",
+   "child": true,
+   "docPath": "langgraph",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Note: `agent.json` is never given, and the UI step is Next.js only (`pnpm dev`, localhost:3000)."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-16-LangGraph",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "wayflow",
+   "label": "Agent Spec WayFlow Integration with AG-UI",
+   "kind": "guide",
+   "group": "Agent Spec",
+   "child": true,
+   "docPath": "wayflow",
+   "reachable": "sidebar",
+   "status": "✅",
+   "findings": [
+    9
+   ],
+   "notes": [
+    "Note: `agent.json` is never given, and the UI step is Next.js only (`pnpm dev`, localhost:3000)."
+   ],
+   "block": null,
+   "links": [
+    {
+     "text": null,
+     "clip": "AGENTSPEC-vue-17-WayFlow",
+     "loom": null
+    }
+   ],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  },
+  {
+   "id": "subagents",
+   "label": "Sub-agents",
+   "kind": "guide",
+   "group": "Agent capabilities",
+   "child": true,
+   "docPath": "multi-agent/subagents",
+   "reachable": "sidebar",
+   "status": "N/A",
+   "findings": [
+    16
+   ],
+   "notes": [
+    "Note: page says \"Not available for agent-spec yet\"."
+   ],
+   "block": null,
+   "links": [],
+   "review": {
+    "verdict": null,
+    "approvedAt": null,
+    "by": null
+   },
+   "added": "2026-12-02",
+   "probed": false
+  }
+ ]
+}

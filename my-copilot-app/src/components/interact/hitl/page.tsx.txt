@@ -1,0 +1,29 @@
+// Doc: HITL Overview, Agent Spec step "Create a frontend human-in-the-loop tool", page.tsx (verbatim).
+// Not used: it is React (@copilotkit/react-core/v2, JSX, onClick) on the Vue page, so it can't run in this
+// Vue app (FINDINGS.md #6). The route runs the page's Vue Pattern 1 (MeetingApproval.vue) instead.
+import { useHumanInTheLoop } from "@copilotkit/react-core/v2"
+import { z } from "zod"
+
+export function Page() {
+  // ...
+
+  useHumanInTheLoop({
+    name: "offerOptions",
+    description: "Give the user a choice between two options and have them select one.",
+    parameters: z.object({
+      option_1: z.string().describe("The first option"),
+      option_2: z.string().describe("The second option"),
+    }),
+    render: ({ args, respond }) => {
+      if (!respond) return <></>;
+      return (
+        <div>
+          <button onClick={() => respond(`${args.option_1} was selected`)}>{args.option_1}</button>
+          <button onClick={() => respond(`${args.option_2} was selected`)}>{args.option_2}</button>
+        </div>
+      );
+    },
+  });
+
+  // ...
+}

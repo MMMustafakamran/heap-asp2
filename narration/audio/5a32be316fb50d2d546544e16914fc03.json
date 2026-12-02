@@ -1,0 +1,9 @@
+{
+ "text": "Moving on to the demo. I asked which workspace I'm in, it should know it's northstar from the context, but uh, the agent doesn't know it.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 9.334,
+ "file": "5a32be316fb50d2d546544e16914fc03.mp3",
+ "clip": "AGENTSPEC-vue-12-SharedStateReadonly",
+ "at": "demo"
+}

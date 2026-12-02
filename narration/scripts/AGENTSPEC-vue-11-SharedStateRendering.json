@@ -1,0 +1,21 @@
+{
+ "clip": "AGENTSPEC-vue-11-SharedStateRendering",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the render agent state in your app page for Agent Spec with Vue, and I'm reporting a small issue on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. The main part works, the canvas renders, but umm, when I ask the agent to mark the prototype item as done, nothing changes on the canvas."
+  },
+  {
+   "at": "+",
+   "text": "So kindly look into it."
+  }
+ ]
+}

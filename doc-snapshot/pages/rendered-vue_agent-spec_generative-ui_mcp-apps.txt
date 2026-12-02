@@ -1,0 +1,155 @@
+URL: https://docs.copilotkit.ai/vue/agent-spec/generative-ui/mcp-apps
+FINAL: https://docs.copilotkit.ai/vue/agent-spec/generative-ui/mcp-apps
+
+MCP Apps
+
+Render interactive UI components from MCP servers directly in your chat interface.
+
+Copy Markdown
+Open
+What is this?
+Copy Anchor Link
+
+MCP Apps are MCP servers that expose tools with associated UI resources. When the agent calls one of these tools, CopilotKit automatically fetches the resource and renders the UI component in the chat. You do not need to write more frontend code.
+
+Key benefits:
+
+Zero frontend code: UI components are served by the MCP server
+Full interactivity: components can use HTML, CSS, and JavaScript
+Secure sandboxing: content runs in isolated iframes
+Thread persistence: MCP Apps are stored in conversation history and restored on reconnect
+Wire the runtime to your MCP server(s)
+Copy Anchor Link
+
+Add your servers to mcpApps.servers on the runtime. The runtime adds the MCP Apps middleware to every registered agent. When an agent calls a tool that has a UI resource, the middleware gets the resource and sends an activity event. The Vue MCPAppsActivityRenderer shows it in the chat as a sandboxed iframe.
+
+server.ts
+Copy Text
+import { CopilotRuntime } from "@copilotkit/runtime/v2";
+const runtime = new CopilotRuntime({
+  agents: { default: agent },
+  mcpApps: {
+    servers: [
+      {
+        type: "http",
+        url: "https://mcp.example.com/mcp",
+        serverId: "support-tools",
+      },
+    ],
+  },
+});
+Always pin a serverId
+No frontend renderer needed
+Copy Anchor Link
+
+Unlike custom activity types, the MCP Apps renderer is already registered by CopilotKitProvider. A plain <CopilotChat /> is enough; no manual renderer wiring is required.
+
+src/App.vue
+Copy Text
+<script setup lang="ts">
+import { CopilotChat, CopilotKitProvider } from "@copilotkit/vue/v2";
+</script>
+<template>
+  <CopilotKitProvider runtime-url="/api/copilotkit">
+    <main style="height: 100dvh"><CopilotChat /></main>
+  </CopilotKitProvider>
+</template>
+
+Ask the agent to use a tool from your MCP server. The tool's UI appears in the chat as an iframe.
+
+Sandbox and widget storage
+Copy Anchor Link
+
+Each MCP App runs in a sandboxed iframe with an opaque origin. A widget can't read your page's cookies, storage or DOM. It can't read responses from your APIs either, unless an API allows cross-origin requests, for example with Access-Control-Allow-Origin: *. It can still send requests, so protect state-changing endpoints against cross-site request forgery as you would for any other site. The trade-off is that the widget can't use localStorage, sessionStorage, IndexedDB or cookies of its own either.
+
+Requests a widget makes that need CORS, such as <script type="module"> and fetch, are sent with Origin: null. Serve public widget assets with Access-Control-Allow-Origin: *. Classic <script src> tags don't need CORS. To avoid CORS entirely, bundle the widget into a single HTML file, as the ext-apps examples do with vite-plugin-singlefile.
+
+The MCP Apps spec pairs allow-same-origin with a sandbox served from a separate origin. CopilotKit loads the sandbox inline, so it leaves allow-same-origin off rather than give widgets your page's origin.
+
+If you wrote a widget yourself and it needs storage, you can restore allow-same-origin:
+
+Trusted widget configuration
+Copy Text
+<script setup lang="ts">
+import { CopilotChat, CopilotKitProvider } from "@copilotkit/vue/v2";
+</script>
+<template>
+  <CopilotKitProvider
+    runtime-url="/api/copilotkit"
+    :mcp-apps="{ allowSameOriginFallback: true }"
+  >
+    <CopilotChat />
+  </CopilotKitProvider>
+</template>
+
+Only for widgets you trust
+
+With allowSameOriginFallback, every MCP App runs with your page's origin. Any connected MCP server's widget can then read your cookies and storage and act as the signed-in user. Don't enable it if you connect third-party MCP servers.
+
+Transport types
+Copy Anchor Link
+
+The middleware supports two transport types:
+
+HTTP
+Copy Anchor Link
+
+Use this format to connect to an MCP server that accepts standard HTTP requests:
+
+Copy Text
+{
+  type: "http",
+  url: "http://localhost:3101/mcp",
+  serverId: "my-http-server"
+}
+SSE
+Copy Anchor Link
+
+Use this format to connect to an MCP server that streams events over a persistent connection:
+
+Copy Text
+{
+  type: "sse",
+  url: "https://mcp.example.com/sse",
+  headers: {
+    "Authorization": "Bearer token"
+  },
+  serverId: "my-sse-server"
+}
+
+Keep credentials on the runtime; do not expose private MCP tokens in Vue code.
+
+Example MCP servers
+Copy Anchor Link
+
+Try these open-source MCP Apps servers to get started:
+
+Excalidraw: collaborative whiteboard rendered in-chat
+modelcontextprotocol/ext-apps: canonical reference implementations
+
+How is this guide?
+
+Good
+Bad
+Previous Page
+State Rendering
+Next Page
+Shared State
+
+
+===== LINKS =====
+What is this? -> #what-is-this
+Wire the runtime to your MCP server(s) -> #wire-the-runtime-to-your-mcp-servers
+No frontend renderer needed -> #no-frontend-renderer-needed
+Sandbox and widget storage -> #sandbox-and-widget-storage
+ext-apps examples -> https://github.com/modelcontextprotocol/ext-apps/tree/main/examples
+Transport types -> #transport-types
+HTTP -> #http
+SSE -> #sse
+Example MCP servers -> #example-mcp-servers
+Excalidraw -> https://mcp.excalidraw.com
+modelcontextprotocol/ext-apps -> https://github.com/modelcontextprotocol/ext-apps
+Previous Page
+State Rendering -> /vue/agent-spec/generative-ui/state-rendering
+Next Page
+Shared State -> /vue/agent-spec/shared-state

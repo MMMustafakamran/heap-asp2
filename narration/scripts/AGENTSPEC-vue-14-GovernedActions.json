@@ -1,0 +1,21 @@
+{
+ "clip": "AGENTSPEC-vue-14-GovernedActions",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so this is the governed action approval page for Agent Spec with Vue, and I'm reporting a problem on this page."
+  },
+  {
+   "at": "ide",
+   "text": "This is my project, I've implemented the exact code from the doc."
+  },
+  {
+   "at": "demo",
+   "text": "Moving on to the demo. I asked it to send an email, an approval card should show up first, but umm, no card shows, the agent just replies in text."
+  },
+  {
+   "at": "+",
+   "text": "So this needs a fix, kindly check it."
+  }
+ ]
+}
