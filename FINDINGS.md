@@ -24,12 +24,6 @@ Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/c
 - **Doc:** "The agent sees them on every turn through the runtime's context injection" / "The Built-in Agent adds each entry to its system prompt. A Python LangGraph agent adds the entries through CopilotKitMiddleware." Nothing for Agent Spec.
 - **Result (expected):** asked "Which workspace am I in right now?", the agent does not know "northstar". The adapter forwards no `RunAgentInput.context`.
 
-### [HITL Overview](https://docs.copilotkit.ai/vue/agent-spec/human-in-the-loop)
-
-**#6 No approval card: the page never gives the Agent its `ClientTool` goes into, and the docs' model fails every run that has a tool.**
-- **Doc:** "Declare the same tool as a ClientTool in your Agent Spec config." / "Add offer_options_tool to the tools list of your Agent. The agent declares the tool, and the browser runs it." No `Agent` is shown. The Agent Spec step's frontend snippet is React (`page.tsx`, `@copilotkit/react-core/v2`), and the page's Vue Pattern 1 tool `schedule_meeting` has no `ClientTool`.
-- **Error:** with the harness `Agent` (`backend/page_hitl/agent.py`, `ADDED:`, model `gpt-6-luna` as on the quickstart and Tool Call Rendering pages): `openai.BadRequestError: Error code: 400 - Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions.` The chat shows "Agent run failed"; no time picker renders (CI run 46874174785). Same 400 on React (heap-asp1 build check, 4/4).
-
 ### [Governed Action Approval UI](https://docs.copilotkit.ai/vue/agent-spec/human-in-the-loop/governed-actions)
 
 **#8 No Agent Spec agent for the approval, and neither approval path works on Agent Spec as shown (already reported by the team on the React and React Native pages, ❌).**
@@ -40,6 +34,7 @@ Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/c
 
 - **#1** Quickstart: the page sets up `BuiltInAgent` only ("Already have an agent? Do not use BuiltInAgent ... use your framework's quickstart for the runtime wiring"), but it is the Agent Spec Vue quickstart: no Agent Spec agent, no `HttpAgent` wiring. The Agent Spec endpoint is on the LangGraph / WayFlow pages, which the quickstart never links.
 - **#3** Frontend Tools / Components as Tools (team ✅, to confirm on the first CI run): the pages register the tool in the browser only. The LangGraph / WayFlow pages and the HITL Overview say an Agent Spec frontend tool is a `ClientTool` in the Agent Spec config, and the adapter never reads `RunAgentInput.tools`, so `filter_incidents` / `show_weather` are expected never to be called. No `ClientTool` is added in the harness.
+- **#6** HITL Overview / Tool Call Rendering: the docs' model `gpt-6-luna` (Tool Call Rendering `agent.py`) rejects every run with a tool: OpenAI 400 "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions". Owner decision 2026-12-03 (QA-RULES §7 style): both agents run on `gpt-4o-mini` (`FIX:` line); both pages then work (CI run 47102815681). HITL Overview never shows the `Agent` its `ClientTool` goes into, its Agent Spec frontend snippet is React (`page.tsx`), and the Vue Pattern 1 tool `schedule_meeting` has no `ClientTool`; harness: `backend/page_hitl/agent.py` (`ADDED:`).
 - **#7** Pausing the Agent for Input / Headless Interrupts: no Agent Spec notice on either page; only the HITL Overview says "Agent Spec agents have no interrupts, so `useInterrupt` does not apply" (N/A here).
 - **#9** LangGraph / WayFlow: `backend/app.py` reads `agent.json`, which neither page gives (harness: `backend/make_agent_json.py`, `ADDED:`); the UI step is Next.js only (`pnpm dev`, "open `http://localhost:3000`") and points to the Vue quickstart, which registers `BuiltInAgent`, not the Agent Spec endpoint; "Check out the WayFlow / LangGraph runtime" links `/agent-spec/...` outside the Vue section.
 - **#10** Tool Call Rendering: the banner says "Not available for agent-spec yet" while the page gives an Agent Spec step; `WeatherToolCard` reads `parameters.city` but the Agent Spec tool argument is `location` (empty card heading).
