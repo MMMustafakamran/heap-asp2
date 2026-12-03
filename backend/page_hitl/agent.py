@@ -33,7 +33,7 @@ schedule_meeting_tool = ClientTool(  # ADDED: see above
 )
 agent = Agent(  # ADDED: see above
     name="my_agent",
-    llm_config=OpenAiCompatibleConfig(name="my_llm", model_id="gpt-6-luna", url="https://api.openai.com/v1"),  # CHANGED: harness model
+    llm_config=OpenAiCompatibleConfig(name="my_llm", model_id="gpt-4o-mini", url="https://api.openai.com/v1"),  # FIX: doc model gpt-6-luna rejects tool calls (OpenAI 400 reasoning_effort); gpt-4o-mini (owner, QA-RULES §7 style)
     system_prompt="You are a helpful assistant.",
     tools=[offer_options_tool, schedule_meeting_tool],
 )
