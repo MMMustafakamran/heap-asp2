@@ -1,0 +1,9 @@
+{
+ "text": "It says a frontend tool can also be a WebMCP tool, and your own agent can still call it.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 6.223,
+ "file": "8d7c74bb1368438800c6c3a8bd0e90db.mp3",
+ "clip": "AGENTSPEC-vue-15-WebMcp",
+ "at": "evidence"
+}

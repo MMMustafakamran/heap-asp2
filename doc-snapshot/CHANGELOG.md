@@ -2,6 +2,10 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-04 (webmcp)
+
+- webmcp: HIGH code, structure (+111 / -28)
+
 ## 2026-12-02
 
 - custom-look-and-feel/slots: NEW new (+278 / -0)

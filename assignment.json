@@ -787,10 +787,6 @@
      {
       "text": "your Vue component renders the card, and the tool result tells the agent whether it can continue",
       "caption": "The tool-call path needs a ClientTool in an Agent Spec agent; the page shows no agent at all (FINDINGS.md #8)"
-     },
-     {
-      "text": "Ask the agent to send an email. The approval card shows the action, its reference, and its arguments.",
-      "caption": "Expected result: an approval card"
      }
     ],
     "note": [
@@ -811,7 +807,8 @@
    "status": "❌",
    "findings": [
     20,
-    11
+    11,
+    21
    ],
    "notes": [
     "Issue: the Agent Spec agent never gets `searchOrders`, so it is never called."
@@ -837,8 +834,12 @@
     "level": 1,
     "evidence": [
      {
-      "text": "The same handler then works for your CopilotKit agent and for WebMCP-aware browser agents.",
+      "text": "With CopilotKit, a frontend tool you define can also be a WebMCP tool. Your own agent can call it.",
       "caption": "The Agent Spec adapter never reads the run's tools, so searchOrders never reaches the model (FINDINGS.md #20)"
+     },
+     {
+      "text": "The same handler runs for your agent and for browser agents.",
+      "caption": "Expected: the CopilotKit agent can call the tool too"
      }
     ],
     "note": [

@@ -14,10 +14,6 @@
    "text": "The other way needs the agent to know this approval tool, and there's no Agent Spec agent anywhere on the page."
   },
   {
-   "at": "evidence#3",
-   "text": "And this is what should happen, an approval card when you ask it to send an email."
-  },
-  {
    "at": "+",
    "text": "So it's just frontend code, nothing on the agent side, which is why the card never shows."
   },

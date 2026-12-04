@@ -7,7 +7,11 @@
   },
   {
    "at": "evidence",
-   "text": "It says the same handler works for your CopilotKit agent too, not just for browser agents."
+   "text": "It says a frontend tool can also be a WebMCP tool, and your own agent can still call it."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And that the same handler runs for your agent and for browser agents."
   },
   {
    "at": "ide",
