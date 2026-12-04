@@ -2,7 +2,7 @@
 
 > Stream partial agent state updates to the UI while a tool call is still running.
 
-> **Not available for agent-spec yet.** The code on this page comes from the showcase's `shared-state-streaming` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/vue/shared-state/streaming), [LangGraph (Python)](/vue/langgraph-python/shared-state/streaming), [LangGraph (TypeScript)](/vue/langgraph-typescript/shared-state/streaming).
+> **Not available for agent-spec yet.** The code on this page comes from the showcase's `shared-state-streaming` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/vue/shared-state/streaming), [LangChain (Python)](/vue/langgraph-python/shared-state/streaming), [LangChain (JavaScript)](/vue/langgraph-typescript/shared-state/streaming).
 
 ## What is this? [#what-is-this]
 
@@ -22,7 +22,7 @@ Without streaming, the user stares at a spinner. With streaming, they see the an
 
 ## The backend: one streaming state mapping [#the-backend-one-streaming-state-mapping]
 
-The backend pattern is always the same: map one streaming tool argument to one shared-state key. Middleware-backed frameworks usually expose this as a declarative mapping. Direct SDK adapters do the same work in their streaming loop by parsing partial tool arguments and emitting `STATE_SNAPSHOT` whenever the mapped value changes. When the LLM streams that argument, CopilotKit writes every partial value into shared state before the tool finishes executing. The sample below is the LangGraph (Python) version.
+The backend pattern is always the same: map one streaming tool argument to one shared-state key. Middleware-backed frameworks usually expose this as a declarative mapping. Direct SDK adapters do the same work in their streaming loop by parsing partial tool arguments and emitting `STATE_SNAPSHOT` whenever the mapped value changes. When the LLM streams that argument, CopilotKit writes every partial value into shared state before the tool finishes executing. The sample below is the LangChain (Python) version.
 
 A few things to note:
 

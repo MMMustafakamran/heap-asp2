@@ -2,6 +2,16 @@
 
 What each `drift.mjs --sync` took into the snapshot (newest first).
 
+## 2026-12-04 (generative-ui/state-rendering, generative-ui/tool-rendering, multi-agent/subagents, shared-state/agent-readonly, shared-state/streaming, shared-state, (root))
+
+- shared-state/agent-readonly: LOW prose (+1 / -1)
+- generative-ui/tool-rendering: MEDIUM structure, banner (+1 / -1)
+- shared-state/streaming: MEDIUM structure, banner (+2 / -2)
+- multi-agent/subagents: MEDIUM structure, banner (+1 / -1)
+- generative-ui/state-rendering: MEDIUM structure, banner (+1 / -1)
+- shared-state: LOW prose (+1 / -1)
+- (root): LOW prose (+1 / -1)
+
 ## 2026-12-04 (webmcp)
 
 - webmcp: HIGH code, structure (+111 / -28)

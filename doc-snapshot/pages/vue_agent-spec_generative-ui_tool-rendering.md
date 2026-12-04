@@ -2,7 +2,7 @@
 
 > Render your agent's tool calls with custom UI components.
 
-> **Not available for agent-spec yet.** The code on this page comes from the showcase's `tool-rendering` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/vue/generative-ui/tool-rendering), [LangGraph (Python)](/vue/langgraph-python/generative-ui/tool-rendering), [LangGraph (TypeScript)](/vue/langgraph-typescript/generative-ui/tool-rendering).
+> **Not available for agent-spec yet.** The code on this page comes from the showcase's `tool-rendering` demo, and agent-spec doesn't have it yet. See this page for [CopilotKit's Built-in Agent](/vue/generative-ui/tool-rendering), [LangChain (Python)](/vue/langgraph-python/generative-ui/tool-rendering), [LangChain (JavaScript)](/vue/langgraph-typescript/generative-ui/tool-rendering).
 
 ## What is this? [#what-is-this]
 
