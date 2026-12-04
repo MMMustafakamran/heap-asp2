@@ -1,0 +1,9 @@
+{
+ "text": "So basically, the page says the agent finds the tool on its own, but the Agent Spec adapter only passes the messages through, so the agent never even sees the filter tool.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 12.121,
+ "file": "4f4ab2362daddb02465e73389a13fb76.mp3",
+ "clip": "AGENTSPEC-vue-07-FrontendTools",
+ "at": "notepad"
+}

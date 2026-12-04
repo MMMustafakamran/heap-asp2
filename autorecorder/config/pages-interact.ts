@@ -39,6 +39,8 @@ export const PAGES_INTERACT: PageDefinition[] = [
   {
     id: 'governed-actions', name: 'Governed Actions (Vue)', videoName: 'GovernedActions', videoFile: '14-GovernedActions',
     docPath: 'human-in-the-loop/governed-actions', route: '/governed-actions',
+    // AUTORECORDER §2b shape A: Vue frontend only, no Agent Spec agent for the approval anywhere on the page (FINDINGS.md #8).
+    shape: 'doc',
     ideFile: `${C}/governed/GovernedActionTool.vue`, startLine: 1, endLine: 24,
     extraTabs: [
       { filePath: `${C}/governed/GovernedActionCard.vue`, startLine: 1, endLine: 44 },

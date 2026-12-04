@@ -3,31 +3,27 @@
  "segments": [
   {
    "at": "doc",
-   "text": "Ok so this is the Governed Action Approval page, Agent Spec on Vue, and, umm, it's not working right."
+   "text": "Alright, this is the Governed Action Approval page for Agent Spec on Vue, umm, there's a problem with this one."
   },
   {
-   "at": "ide",
-   "text": "This is my Vue app, I just copied the page's code into it."
+   "at": "evidence",
+   "text": "So the first way is an interrupt, but uh, Agent Spec agents can't pause for one at all."
   },
   {
-   "at": "demo",
-   "text": "Alright, let's try it."
+   "at": "evidence#2",
+   "text": "The other way needs the agent to know this approval tool, and there's no Agent Spec agent anywhere on the page."
   },
   {
-   "at": "action",
-   "text": "I'm asking it to send an email to Bob, which should bring up an approval card first."
-  },
-  {
-   "at": "sent",
-   "text": "Ok, it's working on it."
-  },
-  {
-   "at": "result",
-   "text": "And, uh, no approval card, it just replies in text that it can't send it."
+   "at": "evidence#3",
+   "text": "And this is what should happen, an approval card when you ask it to send an email."
   },
   {
    "at": "+",
-   "text": "That's it for this page, worth a look when you get a chance."
+   "text": "So it's just frontend code, nothing on the agent side, which is why the card never shows."
+  },
+  {
+   "at": "+",
+   "text": "Anyway, that's the one, could you have a look?"
   }
  ]
 }

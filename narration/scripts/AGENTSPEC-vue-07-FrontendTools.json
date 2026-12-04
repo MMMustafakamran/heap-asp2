@@ -1,0 +1,45 @@
+{
+ "clip": "AGENTSPEC-vue-07-FrontendTools",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "Ok so I'm on the Frontend Tools page for Agent Spec, the Vue version, and umm, I'm reporting a problem here."
+  },
+  {
+   "at": "evidence",
+   "text": "The page says the agent picks up the tool by itself, through the runtime connection."
+  },
+  {
+   "at": "evidence#2",
+   "text": "And asking for only sev one incidents should switch the filter over to sev one."
+  },
+  {
+   "at": "ide",
+   "text": "Here's my app, uh, the component and the provider are copied straight from the page."
+  },
+  {
+   "at": "demo",
+   "text": "Ok, let's run it."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking it to show only the sev one incidents."
+  },
+  {
+   "at": "sent",
+   "text": "Hm, it's thinking."
+  },
+  {
+   "at": "result",
+   "text": "And no, the filter's still on all, it just says it doesn't have an incident list."
+  },
+  {
+   "at": "notepad",
+   "text": "So basically, the page says the agent finds the tool on its own, but the Agent Spec adapter only passes the messages through, so the agent never even sees the filter tool."
+  },
+  {
+   "at": "+",
+   "text": "So yeah, that needs looking at."
+  }
+ ]
+}

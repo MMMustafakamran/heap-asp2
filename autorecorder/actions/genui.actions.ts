@@ -1,6 +1,6 @@
 /** Page group "genui": per-page handlers (page id -> handler). Finding notes are added for every page in index.ts. */
 import { type PageActionHandler } from '../core/types';
-import { sendPrompt } from '../core/actions';
+import { runStandardAction, sendPrompt } from '../core/actions';
 
 /** Wait for a rendered card (selector) instead of an assistant text message. */
 const runCardReply =
@@ -19,7 +19,12 @@ const runCardReply =
 
 export const ACTIONS_GENUI: Record<string, PageActionHandler> = {
   // Components as Tools: the doc's WeatherCard.vue renders <article><strong>city</strong><p>21° · Sunny</p>.
-  'tool-based': runCardReply('article:has(strong):has(p:has-text("°"))', 'weather card'),
+  // FINDINGS.md #3: the agent answers in text, so wait for that reply (`result` mark), then look for the card.
+  'tool-based': async (page, config, root, ctx) => {
+    await runStandardAction(page, config, root, ctx);
+    const card = await page.locator('article:has(strong):has(p:has-text("°"))').first().isVisible().catch(() => false);
+    if (!card) ctx.fail('No weather card rendered for the prompt');
+  },
   // MCP Apps: the MCPAppsActivityRenderer shows the app as a sandboxed iframe.
   'mcp-apps': runCardReply('iframe', 'MCP app iframe', 60_000),
 };

@@ -1,0 +1,9 @@
+{
+ "text": "And it never calls the tool, it just says it can't access search orders.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 4.969,
+ "file": "2389daa6306fbcf2a5e870f875282487.mp3",
+ "clip": "AGENTSPEC-vue-15-WebMcp",
+ "at": "result"
+}

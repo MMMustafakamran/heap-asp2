@@ -310,18 +310,21 @@
    "child": true,
    "docPath": "frontend-tools",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
     3
    ],
-   "notes": [],
+   "notes": [
+    "Issue: the agent never gets the frontend tool, so the filter is never set."
+   ],
    "block": null,
    "links": [
     {
      "text": null,
      "clip": "AGENTSPEC-vue-07-FrontendTools",
      "loom": "https://www.loom.com/share/f95165c0194b4929a8a30a52bc903602",
-     "filmed": "2026-12-03"
+     "filmed": "2026-12-03",
+     "narration": "narration/scripts/AGENTSPEC-vue-07-FrontendTools.json"
     }
    ],
    "review": {
@@ -330,7 +333,27 @@
     "by": null
    },
    "added": "2026-12-02",
-   "probed": false
+   "probed": false,
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "Your agent discovers the name, description, and parameter schema through the runtime connection.",
+      "caption": "The Agent Spec adapter never reads the run's tools, so filter_incidents never reaches the model (FINDINGS.md #3)"
+     },
+     {
+      "text": "Ask the agent to show only sev1 incidents.",
+      "caption": "Expected result: \"Current filter\" changes to sev1"
+     }
+    ],
+    "note": [
+     "frontend tools page says the agent finds the tool thru the runtime connection",
+     "ask it to show only sev1 incidents and current filter should change to sev1",
+     "asked exactly that,filter stays on all,agent just says it has no incident list to filter",
+     "the tool goes out in the runs tools list but the agent spec adapter only passes the messages to the agent",
+     "so filter_incidents never reaches the model,page never shows the clienttool agent spec needs"
+    ]
+   }
   },
   {
    "id": "tool-based",
@@ -340,18 +363,21 @@
    "child": true,
    "docPath": "generative-ui/tool-based",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
-    3
+    19
    ],
-   "notes": [],
+   "notes": [
+    "Issue: the agent never gets `show_weather`, so no weather card shows."
+   ],
    "block": null,
    "links": [
     {
      "text": null,
      "clip": "AGENTSPEC-vue-08-ToolBased",
      "loom": "https://www.loom.com/share/5eac2e8e6eef49c2980bb6a0551a893b",
-     "filmed": "2026-12-03"
+     "filmed": "2026-12-03",
+     "narration": "narration/scripts/AGENTSPEC-vue-08-ToolBased.json"
     }
    ],
    "review": {
@@ -360,7 +386,27 @@
     "by": null
    },
    "added": "2026-12-02",
-   "probed": false
+   "probed": false,
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "CopilotKit sends that schema to the agent when it registers the frontend tool",
+      "caption": "The Agent Spec adapter never reads the run's tools, so show_weather never reaches the model (FINDINGS.md #19)"
+     },
+     {
+      "text": "Ask the agent for the weather in Paris. A weather card with the city, temperature, and condition appears in the chat.",
+      "caption": "Expected result: a weather card in the chat"
+     }
+    ],
+    "note": [
+     "components as tools page says copilotkit sends the components schema to the agent as a tool",
+     "ask for the weather in paris and a weather card should show up in the chat",
+     "asked for paris weather,no card at all,agent just says it cant get live weather",
+     "show_weather goes out in the runs tools list but agent spec adapter only reads the messages",
+     "so the agent never sees the tool,nothing on the page about a clienttool for agent spec"
+    ]
+   }
   },
   {
    "id": "tool-rendering",
@@ -735,8 +781,16 @@
     "level": 2,
     "evidence": [
      {
+      "text": "If your runtime can pause an agent run, model the approval as an interrupt.",
+      "caption": "Agent Spec agents have no interrupts (HITL Overview); FINDINGS.md #8"
+     },
+     {
+      "text": "your Vue component renders the card, and the tool result tells the agent whether it can continue",
+      "caption": "The tool-call path needs a ClientTool in an Agent Spec agent; the page shows no agent at all (FINDINGS.md #8)"
+     },
+     {
       "text": "Ask the agent to send an email. The approval card shows the action, its reference, and its arguments.",
-      "caption": "No Agent Spec agent / ClientTool for approve_governed_action (FINDINGS.md #8)"
+      "caption": "Expected result: an approval card"
      }
     ],
     "note": [
@@ -754,12 +808,13 @@
    "child": true,
    "docPath": "webmcp",
    "reachable": "sidebar",
-   "status": "✅",
+   "status": "❌",
    "findings": [
+    20,
     11
    ],
    "notes": [
-    "Note: `searchOrders()` (the app's own function) is never defined."
+    "Issue: the Agent Spec agent never gets `searchOrders`, so it is never called."
    ],
    "block": null,
    "links": [
@@ -767,7 +822,8 @@
      "text": null,
      "clip": "AGENTSPEC-vue-15-WebMcp",
      "loom": "https://www.loom.com/share/49d29ae745554e898fb3892eed508a27",
-     "filmed": "2026-12-03"
+     "filmed": "2026-12-03",
+     "narration": "narration/scripts/AGENTSPEC-vue-15-WebMcp.json"
     }
    ],
    "review": {
@@ -776,7 +832,23 @@
     "by": null
    },
    "added": "2026-12-02",
-   "probed": false
+   "probed": false,
+   "finding": {
+    "level": 1,
+    "evidence": [
+     {
+      "text": "The same handler then works for your CopilotKit agent and for WebMCP-aware browser agents.",
+      "caption": "The Agent Spec adapter never reads the run's tools, so searchOrders never reaches the model (FINDINGS.md #20)"
+     }
+    ],
+    "note": [
+     "webmcp page says the same handler works for ur copilotkit agent and for browser agents",
+     "asked the agent to use searchorders to find my open orders",
+     "it never calls it,just says it cant access the searchorders tool",
+     "the tool is sent with the run but the agent spec adapter drops it,only the messages go thru",
+     "so the copilotkit agent side of this page doesnt work on agent spec"
+    ]
+   }
   },
   {
    "id": "langgraph",

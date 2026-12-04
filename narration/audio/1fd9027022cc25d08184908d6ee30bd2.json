@@ -1,0 +1,9 @@
+{
+ "text": "The other way needs the agent to know this approval tool, and there's no Agent Spec agent anywhere on the page.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 7.57,
+ "file": "1fd9027022cc25d08184908d6ee30bd2.mp3",
+ "clip": "AGENTSPEC-vue-14-GovernedActions",
+ "at": "evidence#2"
+}

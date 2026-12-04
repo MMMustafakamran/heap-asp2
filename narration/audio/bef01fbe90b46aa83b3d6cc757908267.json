@@ -1,0 +1,9 @@
+{
+ "text": "So it's just frontend code, nothing on the agent side, which is why the card never shows.",
+ "model": "s2.1-pro-free",
+ "refSha256": "2c9d0ecf4608feacc07c88e869cd4dec601481306a939b7be92fc1bff521a727",
+ "duration": 6.084,
+ "file": "bef01fbe90b46aa83b3d6cc757908267.mp3",
+ "clip": "AGENTSPEC-vue-14-GovernedActions",
+ "at": "+"
+}

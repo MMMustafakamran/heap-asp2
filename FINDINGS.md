@@ -6,6 +6,18 @@ Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/c
 
 ## Dev blockers
 
+### [Frontend Tools](https://docs.copilotkit.ai/vue/agent-spec/frontend-tools)
+
+**#3 The frontend tool never reaches the Agent Spec agent, so the filter is never set (team ✅; owner decision 2026-12-03: ❌ level 1).**
+- **Doc:** "Your agent discovers the name, description, and parameter schema through the runtime connection." / "Ask the agent to show only sev1 incidents. "Current filter" changes to sev1, and the agent replies after it reads the `{ applied: true }` result." No Agent Spec note; the LangGraph / WayFlow pages and the HITL Overview say an Agent Spec frontend tool is a `ClientTool` in the Agent Spec config, which this page never shows.
+- **Result:** "Current filter" stays `all` and the agent replies in text that it has no incident list to filter (CI run 46874174785). `filter_incidents` goes out in `RunAgentInput.tools`, but `ag_ui_agentspec` runs the graph with the messages only (same cause as #2), so the model never sees the tool. No `ClientTool` is added in the harness.
+
+### [Components as Tools](https://docs.copilotkit.ai/vue/agent-spec/generative-ui/tool-based)
+
+**#19 `show_weather` never reaches the Agent Spec agent, so no weather card renders (team ✅; owner decision 2026-12-03: ❌ level 1).**
+- **Doc:** "CopilotKit sends that schema to the agent when it registers the frontend tool" / "Ask the agent for the weather in Paris. A weather card with the city, temperature, and condition appears in the chat." No Agent Spec note and no `ClientTool` for the component.
+- **Result:** no weather card; the agent answers in text that it can't access live weather (CI run 46874174785). The `useComponent` tool goes out in `RunAgentInput.tools`, which the Agent Spec adapter never reads (same cause as #2 and #3).
+
 ### [MCP Apps](https://docs.copilotkit.ai/vue/agent-spec/generative-ui/mcp-apps)
 
 **#2 The MCP server's tools never reach the Agent Spec agent, so no MCP app renders.**
@@ -30,10 +42,15 @@ Stack: @copilotkit/vue 1.91.0, @copilotkit/runtime 1.91.0 (npm latest), @ag-ui/c
 - **Doc:** "Ask the agent to send an email. The approval card shows the action, its reference, and its arguments." The inline path needs an interrupt ("If your runtime can pause an agent run, model the approval as an interrupt"); the HITL Overview says Agent Spec agents have no interrupts. The tool-call path registers `approve_governed_action` with `useHumanInTheLoop`, which an Agent Spec agent only sees as a `ClientTool` in its config; the page shows no agent at all.
 - **Result (expected):** no approval card shows; the agent replies in text.
 
+### [WebMCP](https://docs.copilotkit.ai/vue/agent-spec/webmcp)
+
+**#20 `searchOrders` never reaches the Agent Spec agent, so the CopilotKit agent never calls it (team ✅; owner decision 2026-12-03: ❌ level 1).**
+- **Doc:** "The same handler then works for your CopilotKit agent and for WebMCP-aware browser agents." / "A backend agent: Keep it. The tool can remain available to that agent". No Agent Spec note.
+- **Result:** asked to use the searchOrders tool to find open orders, the agent replies that it can't access `searchOrders` and never calls it (CI run 46874174785). The frontend tool goes out in `RunAgentInput.tools`, which the Agent Spec adapter never reads (same cause as #2 and #3). The browser-agent (WebMCP) path was not tested.
+
 ## Minor notes
 
 - **#1** Quickstart: the page sets up `BuiltInAgent` only ("Already have an agent? Do not use BuiltInAgent ... use your framework's quickstart for the runtime wiring"), but it is the Agent Spec Vue quickstart: no Agent Spec agent, no `HttpAgent` wiring. The Agent Spec endpoint is on the LangGraph / WayFlow pages, which the quickstart never links.
-- **#3** Frontend Tools / Components as Tools (team ✅, to confirm on the first CI run): the pages register the tool in the browser only. The LangGraph / WayFlow pages and the HITL Overview say an Agent Spec frontend tool is a `ClientTool` in the Agent Spec config, and the adapter never reads `RunAgentInput.tools`, so `filter_incidents` / `show_weather` are expected never to be called. No `ClientTool` is added in the harness.
 - **#6** HITL Overview / Tool Call Rendering: the docs' model `gpt-6-luna` (Tool Call Rendering `agent.py`) rejects every run with a tool: OpenAI 400 "Function tools with reasoning_effort are not supported for gpt-6-luna in /v1/chat/completions". Owner decision 2026-12-03 (QA-RULES §7 style): both agents run on `gpt-4o-mini` (`FIX:` line); both pages then work (CI run 47102815681). HITL Overview never shows the `Agent` its `ClientTool` goes into, its Agent Spec frontend snippet is React (`page.tsx`), and the Vue Pattern 1 tool `schedule_meeting` has no `ClientTool`; harness: `backend/page_hitl/agent.py` (`ADDED:`).
 - **#7** Pausing the Agent for Input / Headless Interrupts: no Agent Spec notice on either page; only the HITL Overview says "Agent Spec agents have no interrupts, so `useInterrupt` does not apply" (N/A here).
 - **#9** LangGraph / WayFlow: `backend/app.py` reads `agent.json`, which neither page gives (harness: `backend/make_agent_json.py`, `ADDED:`); the UI step is Next.js only (`pnpm dev`, "open `http://localhost:3000`") and points to the Vue quickstart, which registers `BuiltInAgent`, not the Agent Spec endpoint; "Check out the WayFlow / LangGraph runtime" links `/agent-spec/...` outside the Vue section.

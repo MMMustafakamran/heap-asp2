@@ -1,0 +1,41 @@
+{
+ "clip": "AGENTSPEC-vue-15-WebMcp",
+ "segments": [
+  {
+   "at": "doc",
+   "text": "So this is the WebMCP page for Agent Spec with Vue, and umm, there's an issue I want to show."
+  },
+  {
+   "at": "evidence",
+   "text": "It says the same handler works for your CopilotKit agent too, not just for browser agents."
+  },
+  {
+   "at": "ide",
+   "text": "Here's the app, I just put the page's order search code in."
+  },
+  {
+   "at": "demo",
+   "text": "Ok, let's give it a go."
+  },
+  {
+   "at": "action",
+   "text": "I'm asking the agent to use search orders to find my open orders."
+  },
+  {
+   "at": "sent",
+   "text": "Hmm, it's working on it."
+  },
+  {
+   "at": "result",
+   "text": "And it never calls the tool, it just says it can't access search orders."
+  },
+  {
+   "at": "notepad",
+   "text": "So basically, the tool goes out with the run, but the Agent Spec adapter only reads the messages, so, ahh, the CopilotKit agent never gets it."
+  },
+  {
+   "at": "+",
+   "text": "Anyway, that's what I found here, please take a look."
+  }
+ ]
+}
